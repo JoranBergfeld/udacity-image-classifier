@@ -1,0 +1,87 @@
+Command Line Arguments:
+     dir = uploaded_images/ 
+    arch = alexnet 
+ dogfile = dognames.txt
+
+Pet Image Label Dictionary has 5 key-value pairs.
+Below are 5 of them:
+ 1 key:        Belgian_Malinois_01.jpg  label:           belgian malinois
+ 2 key:              Black_Bear_01.jpg  label:                 black bear
+ 3 key:              Coffee_Mug_01.jpg  label:                 coffee mug
+ 4 key:                    Frog_01.jpg  label:                       frog
+ 5 key:        Golden_Retriever_01.jpg  label:           golden retriever
+
+     MATCH:
+
+             Black_Bear_01.jpg: 
+Real:                 black bear   Classifier: American black bear, black bear, Ursus americanus, Euarctos americanus
+
+       Golden_Retriever_01.jpg: 
+Real:           golden retriever   Classifier:               golden retriever
+
+ NOT A MATCH:
+
+       Belgian_Malinois_01.jpg: 
+Real:           belgian malinois   Classifier: German shepherd, German shepherd dog, German police dog, alsatian
+
+             Coffee_Mug_01.jpg: 
+Real:                 coffee mug   Classifier:                       espresso
+
+                   Frog_01.jpg: 
+Real:                       frog   Classifier:                 cicada, cicala
+
+# Total Images 5 # Matches: 2 # NOT Matches: 3
+
+     MATCH:
+
+             Black_Bear_01.jpg: 
+Real:                 black bear   Classifier: American black bear, black bear, Ursus americanus, Euarctos americanus  
+PetLabelDog: 0  ClassLabelDog: 0
+
+       Golden_Retriever_01.jpg: 
+Real:           golden retriever   Classifier:               golden retriever  
+PetLabelDog: 1  ClassLabelDog: 1
+
+ NOT A MATCH:
+
+       Belgian_Malinois_01.jpg: 
+Real:           belgian malinois   Classifier: German shepherd, German shepherd dog, German police dog, alsatian  
+PetLabelDog: 1  ClassLabelDog: 1
+
+             Coffee_Mug_01.jpg: 
+Real:                 coffee mug   Classifier:                       espresso  
+PetLabelDog: 0  ClassLabelDog: 0
+
+                   Frog_01.jpg: 
+Real:                       frog   Classifier:                 cicada, cicala  
+PetLabelDog: 0  ClassLabelDog: 0
+
+# Total Images 5 # Matches: 2 # NOT Matches: 3
+
+ ** Statistics from calculates_results_stats() function:
+N Images:  5  N Dog Images:  2  N NotDog Images:  3 
+Pct Corr dog: 100.0 Pct Corr NOTdog: 100.0  Pct Corr Breed:  50.0
+
+ ** Check Statistics - calculated from this function as a check:
+N Images:  5  N Dog Images:  2  N NotDog Images:  3 
+Pct Corr dog: 100.0 Pct Corr NOTdog: 100.0  Pct Corr Breed:  50.0
+
+
+🐾 *** Results Summary for CNN Model Architecture: ALEXNET *** 🧾
+  N Images                    :   5
+  N Dog Images                :   2
+  N Not-Dog Images            :   3
+  N Label Matches             :   2
+  N Correct Dog Images        :   2
+  N Correct Breed             :   1
+
+📊 Percentages:
+  Correct Breed            :   50.0%
+  Correct Dogs             :  100.0%
+  Correct Notdogs          :  100.0%
+  Match                    :   40.0%
+
+🐶❌ INCORRECT Dog Breed Assignments:
+  File: Belgian_Malinois_01.jpg         Real: belgian malinois            Classifier: German shepherd, German shepherd dog, German police dog, alsatian
+
+** Total Elapsed Runtime: 0:0:0

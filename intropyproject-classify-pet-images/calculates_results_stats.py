@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 # */AIPND-revision/intropyproject-classify-pet-images/calculates_results_stats.py
 #                                                                             
-# PROGRAMMER:
-# DATE CREATED:                                  
-# REVISED DATE: 
+# PROGRAMMER: Joran Bergfeld                                                    
+# DATE CREATED: 2 December, 2025
+# REVISED DATE: 2 December, 2025  
 # PURPOSE: Create a function calculates_results_stats that calculates the 
 #          statistics of the results of the programrun using the classifier's model 
 #          architecture to classify the images. This function will use the 
@@ -68,6 +68,55 @@ def calculates_results_stats(results_dic):
                      and the classroom Item XX Calculating Results for details
                      on how to calculate the counts and statistics.
     """        
-    # Replace None with the results_stats_dic dictionary that you created with 
-    # this function 
-    return None
+    results_stats_dic = {}
+    
+    # Initialize counters
+    n_images = len(results_dic)
+    n_dogs_img = 0
+    n_notdogs_img = 0
+    n_match = 0
+    n_correct_dogs = 0
+    n_correct_notdogs = 0
+    n_correct_breed = 0
+
+    for key, value in results_dic.items():
+        # value indexes:
+        # 0: pet label, 1: classifier label, 2: match(1/0), 3: pet_is_dog(1/0), 4: classifier_is_dog(1/0)
+        is_match = value[2]
+        pet_is_dog = value[3]
+        classifier_is_dog = value[4]
+
+        if is_match == 1:
+            n_match += 1
+
+        if pet_is_dog == 1:
+            n_dogs_img += 1
+            if classifier_is_dog == 1:
+                n_correct_dogs += 1
+            if is_match == 1:
+                n_correct_breed += 1
+        else:
+            n_notdogs_img += 1
+            if classifier_is_dog == 0:
+                n_correct_notdogs += 1
+
+    # Percentages (guard against division by zero)
+    pct_match = (n_match / n_images * 100.0) if n_images > 0 else 0.0
+    pct_correct_dogs = (n_correct_dogs / n_dogs_img * 100.0) if n_dogs_img > 0 else 0.0
+    pct_correct_breed = (n_correct_breed / n_dogs_img * 100.0) if n_dogs_img > 0 else 0.0
+    pct_correct_notdogs = (n_correct_notdogs / n_notdogs_img * 100.0) if n_notdogs_img > 0 else 0.0
+
+    # Populate results_stats_dic
+    results_stats_dic['n_images'] = n_images
+    results_stats_dic['n_dogs_img'] = n_dogs_img
+    results_stats_dic['n_notdogs_img'] = n_notdogs_img
+    results_stats_dic['n_match'] = n_match
+    results_stats_dic['n_correct_dogs'] = n_correct_dogs
+    results_stats_dic['n_correct_notdogs'] = n_correct_notdogs
+    results_stats_dic['n_correct_breed'] = n_correct_breed
+    results_stats_dic['pct_match'] = pct_match
+    results_stats_dic['pct_correct_dogs'] = pct_correct_dogs
+    results_stats_dic['pct_correct_breed'] = pct_correct_breed
+    results_stats_dic['pct_correct_notdogs'] = pct_correct_notdogs
+
+    return results_stats_dic

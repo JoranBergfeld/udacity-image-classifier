@@ -61,6 +61,54 @@ def print_results(results_dic, results_stats_dic, model,
                               False doesn't print anything(default) (bool) 
     Returns:
            None - simply printing results.
-    """    
+    """
+    print("\n\n🐾 *** Results Summary for CNN Model Architecture: {} *** 🧾".format(model.upper()))
+    print("  {:28}: {:3d}".format("N Images", results_stats_dic.get('n_images', 0)))
+    print("  {:28}: {:3d}".format("N Dog Images", results_stats_dic.get('n_dogs_img', 0)))
+    print("  {:28}: {:3d}".format("N Not-Dog Images", results_stats_dic.get('n_notdogs_img', 0)))
+    print("  {:28}: {:3d}".format("N Label Matches", results_stats_dic.get('n_match', 0)))
+    print("  {:28}: {:3d}".format("N Correct Dog Images", results_stats_dic.get('n_correct_dogs', 0)))
+    print("  {:28}: {:3d}".format("N Correct Breed", results_stats_dic.get('n_correct_breed', 0)))
+
+    print("\n📊 Percentages:")
+    pct_keys = sorted([k for k in results_stats_dic.keys() if str(k).lower().startswith('pct') or str(k).lower().startswith('p')])
+    if not pct_keys:
+        pct_keys = sorted([k for k in results_stats_dic.keys() if isinstance(results_stats_dic[k], float)])
+    for key in pct_keys:
+        try:
+            value = results_stats_dic[key]
+            label = key
+            if label.startswith('pct_'):
+                label = label.replace('pct_', '').replace('_', ' ').title()
+            elif label.startswith('pct'):
+                label = label.replace('pct', '').replace('_', ' ').strip().title()
+            print("  {:25}: {:6.1f}%".format(label, float(value)))
+        except Exception:
+            print("  {:25}: {}".format(str(key), str(results_stats_dic[key])))
+
+    n_images = results_stats_dic.get('n_images', 0)
+    n_correct_dogs = results_stats_dic.get('n_correct_dogs', 0)
+    n_correct_notdogs = results_stats_dic.get('n_correct_notdogs', 0)
+
+    if print_incorrect_dogs and ((n_correct_dogs + n_correct_notdogs) != n_images):
+        print("\n❌ INCORRECT Dog/NOT-Dog Assignments:")
+        for filename, data in results_dic.items():
+            pet_label = data[0]
+            classifier_label = data[1]
+            pet_is_dog = data[3]
+            classifier_is_dog = data[4]
+            if pet_is_dog != classifier_is_dog:
+                print("  File: {:<30}  Real: {:<26}  Classifier: {:<30}".format(filename, pet_label, classifier_label))
+
+    if print_incorrect_breed and (results_stats_dic.get('n_correct_dogs', 0) != results_stats_dic.get('n_correct_breed', 0)):
+        print("\n🐶❌ INCORRECT Dog Breed Assignments:")
+        for filename, data in results_dic.items():
+            pet_label = data[0]
+            classifier_label = data[1]
+            is_match = data[2]
+            pet_is_dog = data[3]
+            classifier_is_dog = data[4]
+            if (pet_is_dog == 1 and classifier_is_dog == 1) and is_match == 0:
+                print("  File: {:<30}  Real: {:<26}  Classifier: {:<30}".format(filename, pet_label, classifier_label))
     None
                 

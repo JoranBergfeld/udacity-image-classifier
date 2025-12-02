@@ -19,11 +19,7 @@
 # Imports python modules
 from os import listdir
 
-# TODO 2: Define get_pet_labels function below please be certain to replace None
-#       in the return statement with results_dic dictionary that you create 
-#       with this function
-# 
-def get_pet_labels(image_dir):
+def get_pet_labels(image_dir, debug):
     """
     Creates a dictionary of pet labels (results_dic) based upon the filenames 
     of the image files. These pet image labels are used to check the accuracy 
@@ -40,6 +36,36 @@ def get_pet_labels(image_dir):
       List. The list contains for following item:
          index 0 = pet image label (string)
     """
-    # Replace None with the results_dic dictionary that you created with this
-    # function
-    return None
+    # Creates list of files in directory
+    in_files = listdir(image_dir)
+
+    results_dic = dict()
+
+    for filename in in_files:
+        pet_label = create_pet_label(filename)
+        if debug:
+          print("Filename: {}".format(filename))
+          print("Pet label: {}".format(pet_label))
+        results_dic[filename] = [pet_label]
+
+    return results_dic
+
+def create_pet_label(filename):
+    """
+    Creates pet label from filename.
+    Parameters:
+     filename - The image filename (string)
+    Returns:
+     pet_label - The pet label (string)
+    """
+    # Convert filename to lower case
+    lower_filename = filename.lower()
+    
+    # Split the filename into words based on underscores
+    word_list = lower_filename.split('_')
+    
+    # Create pet label by joining words that are alphabetic
+    pet_label_words = [word for word in word_list if word.isalpha()]
+    pet_label = ' '.join(pet_label_words).strip()
+    
+    return pet_label

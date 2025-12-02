@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 # */AIPND-revision/intropyproject-classify-pet-images/adjust_results4_isadog.py
 #                                                                             
-# PROGRAMMER: 
-# DATE CREATED:                                 
-# REVISED DATE: 
+# PROGRAMMER: Joran Bergfeld                                                    
+# DATE CREATED: 2 December, 2025
+# REVISED DATE: 2 December, 2025  
 # PURPOSE: Create a function adjust_results4_isadog that adjusts the results 
 #          dictionary to indicate whether or not the pet image label is of-a-dog, 
 #          and to indicate whether or not the classifier image label is of-a-dog.
@@ -66,5 +66,34 @@ def adjust_results4_isadog(results_dic, dogfile):
                maltese) (string - indicates text file's filename)
     Returns:
            None - results_dic is mutable data type so no return needed.
-    """           
+    """
+    # Read dog names file into a set for fast lookup
+    dog_names = set()
+    try:
+        with open(dogfile, 'r') as f:
+            for line in f:
+                name = line.rstrip().lower()
+                if name:
+                    dog_names.add(name)
+    except FileNotFoundError:
+        raise FileNotFoundError("Dogfile '{}' not found.".format(dogfile))
+
+    for key, value in results_dic.items():
+        pet_label = value[0].lower()
+        classifier_label = value[1].lower()
+
+        # Check if pet label is a dog
+        pet_label_is_dog = 0
+        if pet_label in dog_names:
+            pet_label_is_dog = 1
+        else:
+            pet_label_is_dog = 0
+
+        # Check if classifier label is a dog (consider multiple names)
+        classifier_label_is_dog = 0
+        for name in classifier_label.split(','):
+            if name.strip() in dog_names:
+                classifier_label_is_dog = 1
+                break
+        value.extend([pet_label_is_dog, classifier_label_is_dog])    
     None
